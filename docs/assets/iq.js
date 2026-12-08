@@ -619,7 +619,7 @@
         if (msg.indexOf('phone') !== -1) add('phone');
         if (msg.indexOf('name') !== -1) { add('first'); add('last'); }
         if (msg.indexOf('address') !== -1 || msg.indexOf('street') !== -1) add('street');
-        if (!fields.length) { add('first'); add('last'); add('email'); }
+        if (!fields.length) { add('email'); add('phone'); }   /* spec: "typically invalid email and/or phone" */
       }
     });
     return fields;
@@ -647,6 +647,7 @@
       email: els.email.value.trim(),
       phone: phone.slice(0, 3) + '-' + phone.slice(3, 6) + '-' + phone.slice(6),
       tcpaConsent: true,
+      tcpaRequired: state.required.indexOf('tcpa') !== -1,
       tcpaText: (CFG.consentMode === 'checkbox' ? q('consent-check-text') : q('consent')).textContent,
       sourceId: state.sourceId, campaignId: state.campaignId,
       generatorLeadId: state.leadId, siteUrl: window.location.href.slice(0, 500)
