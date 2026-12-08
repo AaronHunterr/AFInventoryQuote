@@ -3,7 +3,7 @@
  * Vanilla JS, no dependencies, no build step.
  *
  * Flow (per DT API v2 InventoryQuote Ping/Post spec):
- *   1. Shopper picks make / model / (year) / ZIP      -> POST {apiBase}/ping
+ *   1. Shopper picks make / model / year / ZIP        -> POST {apiBase}/ping
  *   2. Shopper SELF-SELECTS dealers (nothing is ever pre-checked)
  *   3. Shopper enters contact details                 -> POST {apiBase}/post
  *      (the proxy posts once to DT per selected dealer)
@@ -26,7 +26,7 @@
     sourceId: '',
     campaignId: '',
     minYear: 2005,
-    requireYear: false,
+    requireYear: true,
     defaultZip: '',
     autoCheckOnPrefill: true,
     maxDealers: 8,
@@ -59,6 +59,7 @@
     noCoverageTitle: 'No dealers near {zip} have {vehicle} right now.',
     noCoverageLead: 'Dealer inventory changes every day. You can widen the search or look at what is available now.',
     noCoverageLeadAnyYear: 'Dealer inventory changes every day. Try a different vehicle or ZIP code, or look at what is available now.',
+    noCoverageLeadYearRequired: 'Dealer inventory changes every day. Try a different year, vehicle, or ZIP code, or look at what is available now.',
     dupTitle: 'These dealers already have a recent request from you.',
     dupLead: 'You do not need to send it again. They will contact you with pricing and availability.',
     busyTitle: 'Those dealers cannot take new requests right now.',
@@ -757,7 +758,7 @@
 
     if (kind === 'nocoverage') {
       q('notice-title').textContent = fill(T.noCoverageTitle, { zip: v.zip, vehicle: vehicleLabel(true) });
-      q('notice-lead').textContent = v.year ? T.noCoverageLead : T.noCoverageLeadAnyYear;
+      q('notice-lead').textContent = CFG.requireYear ? T.noCoverageLeadYearRequired : v.year ? T.noCoverageLead : T.noCoverageLeadAnyYear;
       if (v.year && !CFG.requireYear) {
         actions.appendChild(action('Search any year', true, function () {
           els.year.value = '';
@@ -800,7 +801,9 @@
 
   fillMakes();
   fillYears();
-  if (CFG.requireYear) { var opt = q('year-opt'); if (opt) opt.hidden = true; }
+  var yearOpt = q('year-opt');
+  if (yearOpt) yearOpt.hidden = !!CFG.requireYear;
+  els.year.required = !!CFG.requireYear;
   q('preview').hidden = !PREVIEW;
   var yearEl = document.querySelector('[data-iq-year]');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());

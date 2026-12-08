@@ -20,12 +20,12 @@ window.IQ_CONFIG = {
 
   /* Vehicle picker */
   minYear: 2005,            // oldest model year offered
-  requireYear: false,       // false = "Any year" is allowed (year is optional in the DT ping)
+  requireYear: true,        // year is required for this setup; false would add an "Any year" choice
   defaultZip: '',           // set server-side from IP geolocation if available
 
   /* Deep links: ?make=Ford&model=Escape&year=2017&zip=48084
-   * true = when make, model and zip arrive in the URL, check dealers immediately
-   * and land the visitor on the dealer list.                                    */
+   * true = when make, model, year and zip arrive in the URL, check dealers
+   * immediately and land the visitor on the dealer list.                        */
   autoCheckOnPrefill: true,
 
   /* Dealer list */
