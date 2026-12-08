@@ -72,9 +72,9 @@
 
           <div class="iq-row">
             <div class="iq-field">
-              <label for="iq-year">Year <span class="iq-opt" data-iq="year-opt">optional</span></label>
-              <select id="iq-year" name="year">
-                <option value="">Any year</option>
+              <label for="iq-year">Year <span class="iq-opt" data-iq="year-opt" hidden>optional</span></label>
+              <select id="iq-year" name="year" required>
+                <option value="">Select year</option>
               </select>
               <p class="iq-err" id="iq-year-err" hidden></p>
             </div>
@@ -209,7 +209,7 @@
       <ol class="iq-how-list">
         <li>
           <h3>Tell us the vehicle</h3>
-          <p>Make, model, and your ZIP code. Add a year if you have one in mind.</p>
+          <p>Make, model, year, and your ZIP code.</p>
         </li>
         <li>
           <h3>Pick your dealers</h3>
