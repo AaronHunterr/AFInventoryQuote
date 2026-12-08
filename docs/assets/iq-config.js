@@ -8,9 +8,10 @@ window.IQ_CONFIG = {
    * Base URL of the server-side proxy that talks to the DT API.
    *   ''                                   preview mode: sample dealers, nothing is sent
    *   '/api/inventoryquote'                same-origin proxy on autofinder.com
-   *   'https://xxxx.workers.dev'           Cloudflare Worker proxy (staging)
+   *   'https://autofinder-inventoryquote.aaronjchunter.workers.dev'
+   *                                        Cloudflare Worker relay used by the GitHub Pages staging copy
    */
-  apiBase: '',
+  apiBase: 'https://autofinder-inventoryquote.aaronjchunter.workers.dev',
 
   /* Attribution sent to DT on every ping/post. URL parameters override these:
    *   sourceId   <- ?sourceId= | ?sid= | ?utm_source=
