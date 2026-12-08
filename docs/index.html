@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Used Car Price Quotes From Local Dealers | AutoFinder</title>
+  <meta name="description" content="See which dealers near you have the used car you want in stock, then choose who sends you a price. Free, with no obligation.">
+  <!-- STAGING: remove this line (or set to "index, follow") when the page goes live on autofinder.com -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#171717">
+  <meta property="og:title" content="See which dealers near you have the used car you want">
+  <meta property="og:description" content="Pick a vehicle, see the local dealers that have it, and choose who sends you a price.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/iq.css">
+</head>
+<body class="iq-page">
+
+<a class="iq-skip" href="#iq-app">Skip to the form</a>
+
+<!-- ============ PAGE SHELL: header (drop this if embedding in the site template) ============ -->
+<header class="iq-header">
+  <div class="iq-header-in">
+    <a class="iq-logo" href="https://autofinder.com/" aria-label="AutoFinder home">
+      <img src="assets/autofinder-logo.svg" width="200" height="39" alt="AutoFinder">
+    </a>
+    <p class="iq-header-note">Free for shoppers. No obligation.</p>
+  </div>
+</header>
+
+<!-- ============ WIDGET: everything inside #iq-app is the funnel ============ -->
+<main id="iq-app" class="iq" data-step="vehicle">
+
+  <p class="iq-preview" data-iq="preview" hidden>Preview mode: sample dealers are shown and nothing you enter is sent.</p>
+
+  <section class="iq-hero">
+    <div class="iq-wrap">
+
+      <div class="iq-pitch">
+        <h1>See which dealers near you have the used car you want.</h1>
+        <p>Pick a vehicle and we check local dealer inventory. You choose which dealers send you a price.</p>
+      </div>
+
+      <div class="iq-card">
+
+        <ol class="iq-steps" data-iq="steps" aria-label="Your progress">
+          <li data-s="vehicle" aria-current="step">Vehicle</li>
+          <li data-s="dealers">Dealers</li>
+          <li data-s="contact">Your info</li>
+        </ol>
+
+        <!-- ---------- Step 1: vehicle ---------- -->
+        <form class="iq-panel" data-panel="vehicle" novalidate>
+          <h2 class="iq-title" tabindex="-1">Start with the vehicle</h2>
+
+          <div class="iq-field">
+            <label for="iq-make">Make</label>
+            <select id="iq-make" name="make" required>
+              <option value="">Select make</option>
+            </select>
+            <p class="iq-err" id="iq-make-err" hidden></p>
+          </div>
+
+          <div class="iq-field">
+            <label for="iq-model">Model</label>
+            <select id="iq-model" name="model" required disabled>
+              <option value="">Select model</option>
+            </select>
+            <p class="iq-err" id="iq-model-err" hidden></p>
+          </div>
+
+          <div class="iq-row">
+            <div class="iq-field">
+              <label for="iq-year">Year <span class="iq-opt" data-iq="year-opt">optional</span></label>
+              <select id="iq-year" name="year">
+                <option value="">Any year</option>
+              </select>
+              <p class="iq-err" id="iq-year-err" hidden></p>
+            </div>
+            <div class="iq-field">
+              <label for="iq-zip">ZIP code</label>
+              <input id="iq-zip" name="zip" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="postal-code" placeholder="e.g. 48084" required>
+              <p class="iq-err" id="iq-zip-err" hidden></p>
+            </div>
+          </div>
+
+          <p class="iq-alert" data-iq="vehicle-alert" role="alert" hidden></p>
+
+          <button class="iq-btn" type="submit" data-iq="vehicle-btn">
+            <span class="iq-btn-label">Check local dealers</span>
+          </button>
+          <p class="iq-fine iq-center">Free. No credit check. Takes about a minute.</p>
+        </form>
+
+        <!-- ---------- Step 2: dealers (the shopper must select; nothing is pre-checked) ---------- -->
+        <form class="iq-panel" data-panel="dealers" hidden novalidate>
+          <div class="iq-tag" data-iq="tag-dealers"></div>
+          <h2 class="iq-title" tabindex="-1" data-iq="dealers-title"></h2>
+          <p class="iq-lead">Select the dealers you want a price from. Only the dealers you select will contact you.</p>
+
+          <fieldset class="iq-dealers">
+            <legend class="iq-sr">Dealers with this vehicle</legend>
+            <div data-iq="dealer-list"></div>
+          </fieldset>
+
+          <div class="iq-sticky">
+            <button class="iq-btn" type="submit" data-iq="dealers-btn" disabled>
+              <span class="iq-btn-label">Select at least one dealer</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- ---------- Step 3: contact ---------- -->
+        <form class="iq-panel" data-panel="contact" hidden novalidate>
+          <div class="iq-tag" data-iq="tag-contact"></div>
+          <h2 class="iq-title" tabindex="-1">Where should the dealers send your price?</h2>
+          <p class="iq-lead" data-iq="contact-lead"></p>
+
+          <div class="iq-row">
+            <div class="iq-field">
+              <label for="iq-first">First name</label>
+              <input id="iq-first" name="firstName" type="text" autocomplete="given-name" maxlength="50" required>
+              <p class="iq-err" id="iq-first-err" hidden></p>
+            </div>
+            <div class="iq-field">
+              <label for="iq-last">Last name</label>
+              <input id="iq-last" name="lastName" type="text" autocomplete="family-name" maxlength="50" required>
+              <p class="iq-err" id="iq-last-err" hidden></p>
+            </div>
+          </div>
+
+          <div class="iq-field">
+            <label for="iq-email">Email</label>
+            <input id="iq-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="100" required>
+            <p class="iq-hint" data-iq="email-suggest" hidden></p>
+            <p class="iq-err" id="iq-email-err" hidden></p>
+          </div>
+
+          <div class="iq-field">
+            <label for="iq-phone">Phone</label>
+            <input id="iq-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(555) 555-5555" maxlength="14" required>
+            <p class="iq-err" id="iq-phone-err" hidden></p>
+          </div>
+
+          <!-- Shown only when the DT ping lists "street" in requiredConsumerFields -->
+          <div class="iq-field" data-iq="street-field" hidden>
+            <label for="iq-street">Street address</label>
+            <input id="iq-street" name="street" type="text" autocomplete="address-line1" maxlength="100">
+            <p class="iq-err" id="iq-street-err" hidden></p>
+          </div>
+
+          <!-- Honeypot: real shoppers never see or fill this -->
+          <div class="iq-hp" aria-hidden="true">
+            <label for="iq-company">Company</label>
+            <input id="iq-company" name="company" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <!-- Shown only when IQ_CONFIG.consentMode = 'checkbox' -->
+          <label class="iq-consent-check" data-iq="consent-check" hidden>
+            <input type="checkbox" id="iq-consent" name="consent">
+            <span class="iq-fine" data-iq="consent-check-text"></span>
+          </label>
+          <p class="iq-err" id="iq-consent-err" hidden></p>
+
+          <p class="iq-alert" data-iq="contact-alert" role="alert" hidden></p>
+
+          <button class="iq-btn" type="submit" data-iq="contact-btn">
+            <span class="iq-btn-label">Get my price quotes</span>
+          </button>
+          <p class="iq-fine iq-consent" data-iq="consent"></p>
+        </form>
+
+        <!-- ---------- Confirmation ---------- -->
+        <section class="iq-panel" data-panel="done" hidden>
+          <div class="iq-tag" data-iq="tag-done"></div>
+          <h2 class="iq-title" tabindex="-1" data-iq="done-title"></h2>
+          <p class="iq-lead" data-iq="done-lead"></p>
+          <ul class="iq-sent" data-iq="done-list"></ul>
+          <p class="iq-note" data-iq="done-note" hidden></p>
+          <div class="iq-actions">
+            <button class="iq-btn iq-btn-ghost" type="button" data-iq="restart">Check another vehicle</button>
+            <a class="iq-link" data-iq="browse-done" href="https://autofinder.com/marketplace/used">Browse used listings on AutoFinder</a>
+          </div>
+        </section>
+
+        <!-- ---------- No coverage / could not send ---------- -->
+        <section class="iq-panel" data-panel="notice" hidden>
+          <div class="iq-tag" data-iq="tag-notice"></div>
+          <h2 class="iq-title" tabindex="-1" data-iq="notice-title"></h2>
+          <p class="iq-lead" data-iq="notice-lead"></p>
+          <div class="iq-actions" data-iq="notice-actions"></div>
+        </section>
+
+      </div><!-- /.iq-card -->
+
+      <ul class="iq-proof">
+        <li>Dealers that have the vehicle on their lot</li>
+        <li>Only the dealers you pick contact you</li>
+        <li>Free, with no obligation to buy</li>
+      </ul>
+
+    </div>
+  </section>
+
+  <section class="iq-how" aria-labelledby="iq-how-h">
+    <div class="iq-wrap-narrow">
+      <h2 id="iq-how-h">How it works</h2>
+      <ol class="iq-how-list">
+        <li>
+          <h3>Tell us the vehicle</h3>
+          <p>Make, model, and your ZIP code. Add a year if you have one in mind.</p>
+        </li>
+        <li>
+          <h3>Pick your dealers</h3>
+          <p>We show the local dealers that have it. Select the ones you want to hear from.</p>
+        </li>
+        <li>
+          <h3>Get their price</h3>
+          <p>The dealers you picked reach out with pricing and availability.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="iq-faq" aria-labelledby="iq-faq-h">
+    <div class="iq-wrap-narrow">
+      <h2 id="iq-faq-h">Before you start</h2>
+      <details>
+        <summary>Is this free?</summary>
+        <p>Yes. There is no cost to you and no obligation to buy.</p>
+      </details>
+      <details>
+        <summary>Who will contact me?</summary>
+        <p>Only the dealers you select. We never choose dealers for you.</p>
+      </details>
+      <details>
+        <summary>What will the dealers send me?</summary>
+        <p>Pricing and availability for the vehicle you asked about, by phone, text, or email.</p>
+      </details>
+      <details>
+        <summary>Does this affect my credit?</summary>
+        <p>No. We do not ask for your Social Security number or run a credit check.</p>
+      </details>
+      <p class="iq-faq-cta"><a class="iq-btn iq-btn-inline" href="#iq-app" data-iq="to-top">Check local dealers</a></p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ PAGE SHELL: footer (drop this if embedding in the site template) ============ -->
+<footer class="iq-footer">
+  <div class="iq-footer-in">
+    <p>autofinder.com is operated by Detroit Trading Company. &copy; <span data-iq-year>2026</span>. All rights reserved.</p>
+    <nav aria-label="Legal">
+      <a href="https://autofinder.com/terms-of-use">Terms of Use</a>
+      <a href="https://autofinder.com/privacy-policy">Privacy Policy</a>
+      <a href="https://autofinder.com/privacy-policy#data-rights">Do Not Sell or Share My Personal Information</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/iq-config.js"></script>
+<script src="assets/iq-vehicles.js"></script>
+<script src="assets/iq.js"></script>
+</body>
+</html>
